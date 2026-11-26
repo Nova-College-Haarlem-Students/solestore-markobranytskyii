@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('sneakers', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('brand_id')->constrained();
-        $table->string('name');
-        $table->string('colorway');
-        $table->unsignedSmallInteger('release_year');
-        $table->text('description')->nullable();
-        $table->timestamps();
-    });
+            $table->id();
+            $table->foreignId('brand_id')->constrained();
+            $table->string('name');
+            $table->string('colorway');
+            $table->unsignedSmallInteger('release_year');
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('_sneakers');
+        Schema::dropIfExists('sneakers');
     }
 };

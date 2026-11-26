@@ -26,3 +26,8 @@ test('the home page shows a message when no brands exist', function () {
     $response->assertOk()
         ->assertSee('Geen merken gevonden.');
 });
+
+test('the about and contact pages load', function () {
+    $this->get('/over')->assertOk();
+    $this->get('/contact')->assertOk();
+});
