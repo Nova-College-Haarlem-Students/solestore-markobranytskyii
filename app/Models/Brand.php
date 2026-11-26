@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Brand extends Model
 {
     protected $fillable = ['name', 'country', 'description'];
 
-    public function category()
+    public function sneakers(): HasMany
     {
-        return $this->belongsTo(Sneakers::class);
+        return $this->hasMany(Sneakers::class);
     }
 }

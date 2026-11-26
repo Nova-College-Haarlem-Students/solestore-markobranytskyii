@@ -24,11 +24,12 @@
                 @foreach ($brands as $brand)
                     <div class="brand-item">
                         <h2>
-                            <a href="/brands/{{ $brand->id }}">{{ $brand->name }}</a>
+                            <a href="{{ route('brands.show', $brand) }}">{{ $brand->name }}</a>
                         </h2>
                         <p>{{ $brand->description }}</p>
                     </div>
                 @endforeach
+            </div>
         @endif
     </main>
 </body>
