@@ -26,6 +26,7 @@
                         <h2>
                             <a href="{{ route('brands.show', $brand) }}">{{ $brand->name }}</a>
                         </h2>
+                        <p>{{ $brand->country }}</p>
                         <p>{{ $brand->description }}</p>
                     </div>
                 @endforeach
