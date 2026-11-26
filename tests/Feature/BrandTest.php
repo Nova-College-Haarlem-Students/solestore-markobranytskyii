@@ -34,6 +34,10 @@ test('the brand list links to its detail page', function () {
         'description' => 'Sneakermerk',
     ]);
 
+    $this->get('/brands')
+        ->assertOk()
+        ->assertSee('Nike');
+
     $this->get(route('brands.index'))
         ->assertOk()
         ->assertSee(route('brands.show', $brand), false);
@@ -43,4 +47,9 @@ test('the brand list links to its detail page', function () {
         ->assertSee('Nike')
         ->assertSee('Sneakermerk')
         ->assertSee(route('brands.index'), false);
+});
+
+test('an unknown brand ID returns a 404', function () {
+    $this->get('/brands/999999')
+        ->assertNotFound();
 });
