@@ -2,22 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Sneaker;
 use App\Models\Sneakers;
+use Illuminate\Contracts\View\View;
 
 class SneakerController extends Controller
 {
-    // Overzicht van alle sneakers
-    public function index()
+    public function index(): View
     {
-        $sneakers = Sneakers::all();
+        $sneakers = Sneakers::query()->with('brand')->orderBy('name')->get();
+
         return view('Sneakers.index', ['sneakers' => $sneakers]);
     }
 
-    // Eén sneaker bekijken
-   public function show($id)
-{
-    $sneakers = Sneakers::findOrFail($id);
-    return view('Sneakers.show', compact('category'));
-}
+    public function show(Sneakers $sneaker): View
+    {
+        return view('Sneakers.show', ['sneaker' => $sneaker]);
+    }
 }
