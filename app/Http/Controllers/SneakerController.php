@@ -9,7 +9,10 @@ class SneakerController extends Controller
 {
     public function index(): View
     {
-        $sneakers = Sneakers::query()->with('brand')->orderBy('name')->get();
+        $sneakers = Sneakers::query()
+            ->with('brand')
+            ->orderBy('name')
+            ->get();
 
         return view('Sneakers.index', ['sneakers' => $sneakers]);
     }

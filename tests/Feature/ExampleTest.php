@@ -1,30 +1,37 @@
 <?php
 
 use App\Models\Brand;
+use App\Models\Sneakers;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 
 uses(LazilyRefreshDatabase::class);
 
-test('the home page displays available brands', function () {
-    Brand::create([
+test('the home page stays empty when sneakers exist', function () {
+    $brand = Brand::create([
         'name' => 'Nike',
         'country' => 'Nederland',
         'description' => 'Comfortabele schoenen',
     ]);
 
-    $response = $this->get('/');
+    Sneakers::create([
+        'brand_id' => $brand->id,
+        'name' => 'Air Force 1',
+        'colorway' => 'White',
+        'release_year' => 1982,
+        'description' => 'Klassieke sneaker',
+    ]);
 
-    $response->assertOk()
-        ->assertSee('Nike')
-        ->assertSee('Nederland')
-        ->assertSee('Comfortabele schoenen');
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<body></body>', false)
+        ->assertDontSee('Air Force 1');
 });
 
-test('the home page shows a message when no brands exist', function () {
-    $response = $this->get('/');
-
-    $response->assertOk()
-        ->assertSee('Geen merken gevonden.');
+test('the home page stays empty when no sneakers exist', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<body></body>', false)
+        ->assertDontSee('Geen sneakers gevonden.');
 });
 
 test('the about and contact pages load', function () {

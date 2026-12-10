@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 
 uses(LazilyRefreshDatabase::class);
 
-test('the sneaker list links to its detail page', function () {
+test('the sneaker index page lists sneakers and links to their detail pages', function () {
     $brand = Brand::create([
         'name' => 'Nike',
         'country' => 'Nederland',
@@ -21,10 +21,27 @@ test('the sneaker list links to its detail page', function () {
         'description' => 'Klassieke sneaker',
     ]);
 
+    $secondSneaker = Sneakers::create([
+        'brand_id' => $brand->id,
+        'name' => 'Air Max 90',
+        'colorway' => 'Black',
+        'release_year' => 1990,
+        'description' => 'Een sneaker',
+    ]);
+
     $this->get(route('sneakers.index'))
         ->assertOk()
         ->assertSee('Air Force 1')
-        ->assertSee(route('sneakers.show', $sneaker), false);
+        ->assertSee('Air Max 90')
+        ->assertSee('Nike')
+        ->assertSee(route('sneakers.show', $sneaker), false)
+        ->assertSee(route('sneakers.show', $secondSneaker), false);
+});
+
+test('the sneaker index page shows a message when no sneakers exist', function () {
+    $this->get(route('sneakers.index'))
+        ->assertOk()
+        ->assertSee('Geen sneakers gevonden.');
 });
 
 test('a sneaker detail page shows its brand', function () {
