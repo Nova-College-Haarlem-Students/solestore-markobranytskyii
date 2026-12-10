@@ -11,7 +11,7 @@ class BrandController extends Controller
     {
         $brands = Brand::query()->orderBy('name')->get();
 
-        return view('index', ['brands' => $brands]);
+        return view('brands.index', ['brands' => $brands]);
     }
 
     public function show(Brand $brand): View
