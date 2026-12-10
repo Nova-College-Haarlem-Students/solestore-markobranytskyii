@@ -18,3 +18,5 @@ Route::get('/', function () {
 
 Route::get('/sneakers', [SneakerController::class, 'index'])->name('sneakers.index');
 Route::get('/sneakers/{sneaker}', [SneakerController::class, 'show'])->name('sneakers.show');
+
+Route::resource('brands', BrandController::class);
