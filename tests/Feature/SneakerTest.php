@@ -63,6 +63,7 @@ test('a sneaker detail page shows its brand', function () {
         ->assertOk()
         ->assertSee('Air Force 1')
         ->assertSee('Nike')
+        ->assertSee(route('brands.show', $brand), false)
         ->assertSee('Klassieke sneaker');
 });
 

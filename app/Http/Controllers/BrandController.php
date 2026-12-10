@@ -16,6 +16,8 @@ class BrandController extends Controller
 
     public function show(Brand $brand): View
     {
+        $brand->load('sneakers');
+
         return view('brands.show', ['brand' => $brand]);
     }
 }
