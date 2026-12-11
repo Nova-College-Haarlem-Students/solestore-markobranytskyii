@@ -11,6 +11,6 @@ class Brand extends Model
 
     public function sneakers(): HasMany
     {
-        return $this->hasMany(Sneakers::class);
+        return $this->hasMany(Sneaker::class);
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\Brand;
-use App\Models\Sneakers;
+use App\Models\Sneaker;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 
 uses(LazilyRefreshDatabase::class);
@@ -13,7 +13,7 @@ test('the home page stays empty when sneakers exist', function () {
         'description' => 'Comfortabele schoenen',
     ]);
 
-    Sneakers::create([
+    Sneaker::create([
         'brand_id' => $brand->id,
         'name' => 'Air Force 1',
         'colorway' => 'White',
@@ -23,14 +23,14 @@ test('the home page stays empty when sneakers exist', function () {
 
     $this->get('/')
         ->assertOk()
-        ->assertSee('<body></body>', false)
+        ->assertSee('Dat is de homepagina')
         ->assertDontSee('Air Force 1');
 });
 
 test('the home page stays empty when no sneakers exist', function () {
     $this->get('/')
         ->assertOk()
-        ->assertSee('<body></body>', false)
+        ->assertSee('Dat is de homepagina')
         ->assertDontSee('Geen sneakers gevonden.');
 });
 

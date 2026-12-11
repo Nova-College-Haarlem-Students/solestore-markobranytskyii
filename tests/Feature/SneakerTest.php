@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\Brand;
-use App\Models\Sneakers;
+use App\Models\Sneaker;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 
 uses(LazilyRefreshDatabase::class);
@@ -13,7 +13,7 @@ test('the sneaker index page lists sneakers and links to their detail pages', fu
         'description' => 'Sneakermerk',
     ]);
 
-    $sneaker = Sneakers::create([
+    $sneaker = Sneaker::create([
         'brand_id' => $brand->id,
         'name' => 'Air Force 1',
         'colorway' => 'White',
@@ -21,7 +21,7 @@ test('the sneaker index page lists sneakers and links to their detail pages', fu
         'description' => 'Klassieke sneaker',
     ]);
 
-    $secondSneaker = Sneakers::create([
+    $secondSneaker = Sneaker::create([
         'brand_id' => $brand->id,
         'name' => 'Air Max 90',
         'colorway' => 'Black',
@@ -51,7 +51,7 @@ test('a sneaker detail page shows its brand', function () {
         'description' => 'Sneakermerk',
     ]);
 
-    $sneaker = Sneakers::create([
+    $sneaker = Sneaker::create([
         'brand_id' => $brand->id,
         'name' => 'Air Force 1',
         'colorway' => 'White',

@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Sneakers;
+use App\Models\Sneaker;
 use Illuminate\Contracts\View\View;
 
 class SneakerController extends Controller
 {
     public function index(): View
     {
-        $sneakers = Sneakers::query()
+        $sneakers = Sneaker::query()
             ->with('brand')
             ->orderBy('name')
             ->get();
@@ -17,8 +17,10 @@ class SneakerController extends Controller
         return view('Sneakers.index', ['sneakers' => $sneakers]);
     }
 
-    public function show(Sneakers $sneaker): View
+    public function show(Sneaker $sneaker): View
     {
+        $sneaker->load('brand');
+
         return view('Sneakers.show', ['sneaker' => $sneaker]);
     }
 }

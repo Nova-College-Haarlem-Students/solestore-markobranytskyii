@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             BrandsSeeder::class,
-            SneakersSeeder::class,
+            SneakerSeeder::class,
         ]);
     }
 }

@@ -3,16 +3,15 @@
 namespace Database\Seeders;
 
 use App\Models\Brand;
-use App\Models\Sneakers;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Sneaker;
 use Illuminate\Database\Seeder;
 
-class SneakersSeeder extends Seeder
+class SneakerSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
-   public function run(): void
+    public function run(): void
     {
         // Haalt de id's van de merken op, op naam
         $brands = Brand::pluck('id', 'name');
@@ -31,12 +30,12 @@ class SneakersSeeder extends Seeder
         ];
 
         foreach ($sneakers as [$brand, $name, $colorway, $year, $description]) {
-            Sneakers::create([
-                'brand_id'     => $brands[$brand],
-                'name'         => $name,
-                'colorway'     => $colorway,
+            Sneaker::create([
+                'brand_id' => $brands[$brand],
+                'name' => $name,
+                'colorway' => $colorway,
                 'release_year' => $year,
-                'description'  => $description,
+                'description' => $description,
             ]);
         }
     }

@@ -5,9 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Sneakers extends Model
+class Sneaker extends Model
 {
-     protected $fillable = [
+    protected $fillable = [
         'name',
         'colorway',
         'release_year',
